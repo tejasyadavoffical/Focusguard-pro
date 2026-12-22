@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusGuard Pro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f4f6ff;
+            display: grid;
+            place-items: center;
+        }
+
+        .container {
+            width: min(90%, 650px);
+            padding: 42px;
+            background: #151d33;
+            border: 1px solid #293653;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #aab6d3;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            margin: 22px 0;
+            padding: 9px 15px;
+            border-radius: 20px;
+            background: #123d32;
+            color: #65e6b3;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 9px;
+            background: #647cff;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5069ec;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>FocusGuard Pro</h1>
+        <p>Your focus. Your discipline. Your control.</p>
+
+        <div class="status">● Web server connected</div>
+
+        <p>
+            Welcome to FocusGuard Pro.
+            Your productivity dashboard is being built.
+        </p>
+
+        <button onclick="checkServer()">Check Server</button>
+
+        <div id="result"></div>
+    </main>
+
+    <script>
+        async function checkServer() {
+            const result = document.getElementById("result");
+            result.textContent = "Checking...";
+
+            try {
+                const response = await fetch("/api/status");
+                const data = await response.json();
+
+                result.textContent =
+                    data.app + " — " + data.message;
+            } catch (error) {
+                result.textContent = "Could not connect to server.";
+            }
+        }
+    </script>
+</body>
+</html>
